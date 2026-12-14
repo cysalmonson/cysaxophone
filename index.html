@@ -6,13 +6,13 @@
   <title>Cy Salmonson — Saxophonist and Composer</title>
   <style>
     :root {
-      --bg: #0f1115;
-      --surface: #171a21;
-      --input-bg: #101318;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #d4af37; /* Warm brass/gold accent */
-      --border: #262b36;
+      --bg: #f7f5f0;         /* Warm ivory / linen background */
+      --surface: #ffffff;    /* Crisp card surface */
+      --input-bg: #fbfaf7;   /* Subtle warm input field */
+      --text: #18181b;       /* Deep charcoal text for strong contrast */
+      --muted: #52525b;      /* Muted slate for secondary copy & captions */
+      --accent: #a67c2e;     /* Muted antique brass accent */
+      --border: #e4dfd5;     /* Soft warm border */
     }
 
     * {
@@ -36,7 +36,7 @@
     nav {
       position: sticky;
       top: 0;
-      background: rgba(15, 17, 21, 0.92);
+      background: rgba(247, 245, 240, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       z-index: 100;
@@ -141,7 +141,7 @@
       display: inline-block;
       padding: 0.85rem 1.75rem;
       background-color: var(--accent);
-      color: #0f1115;
+      color: #ffffff;
       font-weight: 600;
       font-size: 0.95rem;
       text-decoration: none;
@@ -156,11 +156,27 @@
     }
 
     /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
     .about-text p {
       color: var(--muted);
       margin-bottom: 1.25rem;
       max-width: 70ch;
       font-size: 1.05rem;
+    }
+
+    .about-photo img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      display: block;
     }
 
     /* Media Section */
@@ -301,6 +317,9 @@
         margin-left: auto;
         margin-right: auto;
       }
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
       .form-row {
         grid-template-columns: 1fr;
       }
@@ -326,7 +345,8 @@
     <!-- Hero Section -->
     <section class="hero" id="home">
       <div class="hero-image">
-        <img src="headshot.jpg" alt="Portrait of Cy Salmonson" />
+        <!-- Upload your new top image to the repo root as hero.jpg (or update the filename below) -->
+        <img src="hero.jpg" alt="Cy Salmonson featured image" />
       </div>
       <div class="hero-text">
         <p class="subtitle">Saxophonist • Composer • Educator </p>
@@ -340,10 +360,15 @@
     <!-- About Section -->
     <section id="about">
       <h2>About</h2>
-      <div class="about-text">
-        <p>
-          Cy Salmonson (they/them) is a Chicago-based jazz saxophonist and composer whose work is deeply informed by both the jazz and classical traditions of the instrument. Hailing from Raleigh, North Carolina, Cy completed their undergraduate studies at the University of North Carolina at Chapel Hill under the tutelage of Dr. Rahsaan Barber and Dr. Heidi Radtke, and is currently pursuing a master’s degree in jazz studies at Northwestern University under the mentorship of Rob Dixon. Cy cut their teeth in the Raleigh and Durham jazz scenes, holding the second alto chair in the North Carolina Jazz Repertory Orchestra under the direction of Dr. Jim Ketch, while frequently performing at the Sharp 9 Jazz Gallery and other venues across the area. Cy’s work is based in the jazz tradition but draws from influences pushing the boundaries of music, including spectralism, free improvisation, and experimental music.
-        </p>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            Cy Salmonson (they/them) is a Chicago-based jazz saxophonist and composer whose work is deeply informed by both the jazz and classical traditions of the instrument. Hailing from Raleigh, North Carolina, Cy completed their undergraduate studies at the University of North Carolina at Chapel Hill under the tutelage of Dr. Rahsaan Barber and Dr. Heidi Radtke, and is currently pursuing a master’s degree in jazz studies at Northwestern University under the mentorship of Rob Dixon. Cy cut their teeth in the Raleigh and Durham jazz scenes, holding the second alto chair in the North Carolina Jazz Repertory Orchestra under the direction of Dr. Jim Ketch, while frequently performing at the Sharp 9 Jazz Gallery and other venues across the area. Cy’s work is based in the jazz tradition but draws from influences pushing the boundaries of music, including spectralism, free improvisation, and experimental music.
+          </p>
+        </div>
+        <div class="about-photo">
+          <img src="headshot.jpg" alt="Portrait of Cy Salmonson" />
+        </div>
       </div>
     </section>
 

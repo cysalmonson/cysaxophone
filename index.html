@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cy Salmonson — Saxophonist and Composer</title>
+  <title>Cy Salmonson</title>
   <style>
     :root {
-      --bg: #f7f5f0;         /* Warm ivory / linen background */
-      --surface: #ffffff;    /* Crisp card surface */
-      --input-bg: #fbfaf7;   /* Subtle warm input field */
-      --text: #18181b;       /* Deep charcoal text for strong contrast */
-      --muted: #52525b;      /* Muted slate for secondary copy & captions */
-      --accent: #a67c2e;     /* Muted antique brass accent */
-      --border: #e4dfd5;     /* Soft warm border */
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --input-bg: #faf9f6;
+      --text: #141416;
+      --muted: #57575f;
+      --tag-bg: #efece6;
+      --accent: #a67c2e;
+      --border: #e5e1d8;
     }
 
     * {
@@ -29,10 +30,11 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Navigation */
+    /* Top Bar */
     nav {
       position: sticky;
       top: 0;
@@ -43,53 +45,47 @@
     }
 
     .nav-inner {
-      max-width: 960px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 1rem 1.5rem;
+      padding: 1.1rem 1.5rem;
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       align-items: center;
-      gap: 0.35rem;
     }
 
     .brand {
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      font-size: 1rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
       color: var(--text);
       text-decoration: none;
-      text-align: center;
     }
 
     .nav-links {
       display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
+      gap: 1.5rem;
     }
 
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      margin: 0 0.9rem;
-      font-size: 0.85rem;
-      letter-spacing: 0.04em;
+      font-size: 0.9rem;
       transition: color 0.2s;
     }
 
     .nav-links a:hover {
-      color: var(--accent);
+      color: var(--text);
     }
 
-    /* Layout Containers */
+    /* Main Layout */
     .container {
-      max-width: 960px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 0 1.5rem;
     }
 
     section {
-      padding: 5rem 0;
+      padding: 4.5rem 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -97,100 +93,98 @@
       border-bottom: none;
     }
 
-    h2 {
-      font-size: 1.75rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      margin-bottom: 1.5rem;
-      color: var(--text);
+    /* Header / Top Feature */
+    .artist-header {
+      padding: 4rem 0 3.5rem;
+      border-bottom: 1px solid var(--border);
     }
 
-    /* Hero Section */
-    .hero {
-      display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 3rem;
-      align-items: center;
-      padding: 5.5rem 0;
+    .artist-header h1 {
+      font-size: clamp(2.25rem, 5vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 2rem;
     }
 
-    .hero-image img {
+    .hero-feature img {
       width: 100%;
-      max-width: 400px;
-      aspect-ratio: 4 / 5;
+      max-height: 480px;
       object-fit: cover;
       object-position: center;
-      border-radius: 6px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       display: block;
-      margin: 0 auto;
     }
 
-    .hero-text h1 {
-      font-size: clamp(2.25rem, 5vw, 3.5rem);
-      line-height: 1.1;
-      font-weight: 700;
-      margin-bottom: 0.75rem;
-    }
-
-    .subtitle {
-      color: var(--accent);
-      font-size: 1.1rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 1.25rem;
-    }
-
-    .hero-tagline {
-      color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 46ch;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.85rem 1.75rem;
-      background-color: var(--accent);
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: opacity 0.2s;
-    }
-
-    .btn:hover {
-      opacity: 0.9;
-    }
-
-    /* About Section */
-    .about-grid {
+    /* Biography Section */
+    .bio-grid {
       display: grid;
-      grid-template-columns: 1.4fr 0.9fr;
-      gap: 2.5rem;
+      grid-template-columns: 320px 1fr;
+      gap: 2.75rem;
       align-items: start;
     }
 
-    .about-text p {
-      color: var(--muted);
-      margin-bottom: 1.25rem;
-      max-width: 70ch;
-      font-size: 1.05rem;
-    }
-
-    .about-photo img {
+    .bio-photo img {
       width: 100%;
       aspect-ratio: 4 / 5;
       object-fit: cover;
-      border-radius: 6px;
+      object-position: center top;
+      border-radius: 8px;
       border: 1px solid var(--border);
       display: block;
     }
 
+    .bio-content h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.9rem;
+    }
+
+    .bio-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .location {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .bio-content p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 64ch;
+    }
+
     /* Media Section */
+    .section-heading {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+    }
+
     .media-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -200,36 +194,35 @@
     .video-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
       overflow: hidden;
     }
 
     .video-wrapper {
       position: relative;
-      padding-bottom: 56.25%; /* 16:9 aspect ratio */
+      padding-bottom: 56.25%;
       height: 0;
     }
 
     .video-wrapper iframe {
       position: absolute;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       border: 0;
     }
 
     .video-caption {
-      padding: 1rem;
-      font-size: 0.95rem;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.925rem;
       color: var(--muted);
     }
 
-    /* Contact Section & Form */
+    /* Contact Section */
     .contact-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 2rem;
     }
 
@@ -252,9 +245,9 @@
     }
 
     .form-group label {
-      font-size: 0.9rem;
-      color: var(--text);
+      font-size: 0.875rem;
       font-weight: 500;
+      color: var(--text);
     }
 
     .form-group input,
@@ -263,7 +256,7 @@
       padding: 0.75rem 0.9rem;
       background-color: var(--input-bg);
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: 6px;
       color: var(--text);
       font-family: inherit;
       font-size: 0.95rem;
@@ -281,23 +274,41 @@
       resize: vertical;
     }
 
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.6rem;
+      background-color: var(--text);
+      color: var(--bg);
+      font-weight: 600;
+      font-size: 0.925rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover {
+      opacity: 0.88;
+    }
+
     .contact-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem 2rem;
-      margin-top: 2rem;
+      gap: 1.5rem;
+      margin-top: 1.75rem;
       padding-top: 1.5rem;
       border-top: 1px solid var(--border);
     }
 
     .contact-links a {
-      color: var(--accent);
+      color: var(--text);
       text-decoration: none;
+      font-size: 0.925rem;
       font-weight: 500;
-      font-size: 0.95rem;
     }
 
     .contact-links a:hover {
+      color: var(--accent);
       text-decoration: underline;
     }
 
@@ -308,25 +319,13 @@
       font-size: 0.85rem;
     }
 
-    /* Mobile Adjustments */
     @media (max-width: 768px) {
-      .hero {
+      .bio-grid {
         grid-template-columns: 1fr;
-        text-align: center;
-        padding: 3.5rem 0;
+        gap: 1.75rem;
       }
-      .hero-image img {
-        margin: 0 auto;
-      }
-      .hero-text {
-        margin: 0 auto;
-      }
-      .hero-tagline {
-        margin-left: auto;
-        margin-right: auto;
-      }
-      .about-grid {
-        grid-template-columns: 1fr;
+      .bio-photo img {
+        max-width: 360px;
       }
       .form-row {
         grid-template-columns: 1fr;
@@ -350,41 +349,41 @@
 
   <main class="container">
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-      <div class="hero-image">
+    <!-- Top Feature -->
+    <header class="artist-header">
+      <h1>Cy Salmonson</h1>
+      <div class="hero-feature">
         <img src="hero.jpg" alt="Cy Salmonson featured image" />
       </div>
-      <div class="hero-text">
-        <p class="subtitle">Saxophonist • Composer • Educator</p>
-        <h1>Cy Salmonson</h1>
-        <p class="hero-tagline">
-          Chicagoland Saxophonist and Composer.
-        </p>
-      </div>
-    </section>
+    </header>
 
-    <!-- About Section -->
+    <!-- Biography Section -->
     <section id="about">
-      <h2>About</h2>
-      <div class="about-grid">
-        <div class="about-text">
+      <div class="bio-grid">
+        <div class="bio-photo">
+          <img src="headshot.jpg" alt="Photo of Cy Salmonson" />
+        </div>
+        <div class="bio-content">
+          <h2>Biography</h2>
+          <div class="bio-meta">
+            <div class="tags">
+              <span class="tag">Jazz</span>
+              <span class="tag">Modern Creative</span>
+              <span class="tag">Contemporary Jazz</span>
+            </div>
+            <span class="location">Chicago, United States</span>
+          </div>
           <p>
             Cy Salmonson (they/them) is a Chicago-based jazz saxophonist and composer whose work is deeply informed by both the jazz and classical traditions of the instrument. Hailing from Raleigh, North Carolina, Cy completed their undergraduate studies at the University of North Carolina at Chapel Hill under the tutelage of Dr. Rahsaan Barber and Dr. Heidi Radtke, and is currently pursuing a master’s degree in jazz studies at Northwestern University under the mentorship of Rob Dixon. Cy cut their teeth in the Raleigh and Durham jazz scenes, holding the second alto chair in the North Carolina Jazz Repertory Orchestra under the direction of Dr. Jim Ketch, while frequently performing at the Sharp 9 Jazz Gallery and other venues across the area. Cy’s work is based in the jazz tradition but draws from influences pushing the boundaries of music, including spectralism, free improvisation, and experimental music.
           </p>
-        </div>
-        <div class="about-photo">
-          <img src="headshot.jpg" alt="Portrait of Cy Salmonson" />
         </div>
       </div>
     </section>
 
     <!-- Media Section -->
     <section id="media">
-      <h2>Media</h2>
+      <h2 class="section-heading">Media</h2>
       <div class="media-grid">
-
-        <!-- Video 1 -->
         <div class="video-card">
           <div class="video-wrapper">
             <iframe
@@ -396,15 +395,13 @@
           </div>
           <div class="video-caption">We’ll Be Together Again</div>
         </div>
-
       </div>
     </section>
 
     <!-- Contact Section -->
     <section id="contact">
-      <h2>Contact</h2>
+      <h2 class="section-heading">Contact</h2>
       <div class="contact-card">
-
         <form class="contact-form" action="https://formspree.io/f/xwlbbbqk" method="POST">
           <div class="form-row">
             <div class="form-group">
@@ -427,7 +424,6 @@
             <textarea id="message" name="message" required placeholder="Text..."></textarea>
           </div>
 
-          <!-- Hidden spam honeypot field -->
           <input type="text" name="_gotcha" style="display:none" />
 
           <div>

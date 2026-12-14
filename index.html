@@ -11,7 +11,6 @@
       --input-bg: #ffffff;
       --text: #0a0a0a;
       --muted: #525252;
-      --tag-bg: #f4f4f5;
       --border: #e4e4e7;
     }
 
@@ -48,20 +47,25 @@
       margin: 0 auto;
       padding: 1.15rem 1.5rem;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
+      gap: 0.35rem;
     }
 
     .brand {
       font-weight: 600;
       font-size: 0.95rem;
-      letter-spacing: -0.01em;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--text);
       text-decoration: none;
+      text-align: center;
     }
 
     .nav-links {
       display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
       gap: 1.75rem;
     }
 
@@ -104,20 +108,12 @@
       font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 1.1;
-      margin-bottom: 0.65rem;
-    }
-
-    .artist-subtitle {
-      font-size: 1.05rem;
-      color: var(--muted);
-      margin-bottom: 2.25rem;
+      margin-bottom: 2rem;
     }
 
     .hero-feature img {
       width: 100%;
-      max-height: 520px;
-      object-fit: cover;
-      object-position: center top;
+      height: auto;
       border-radius: 12px;
       border: 1px solid var(--border);
       display: block;
@@ -145,36 +141,14 @@
       font-size: 1.5rem;
       font-weight: 600;
       letter-spacing: -0.02em;
-      margin-bottom: 0.85rem;
-    }
-
-    .bio-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem 0.85rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .tag {
-      background: var(--tag-bg);
-      color: var(--text);
-      font-size: 0.8rem;
-      font-weight: 500;
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
+      margin-bottom: 0.5rem;
     }
 
     .location {
+      display: block;
       font-size: 0.875rem;
       color: var(--muted);
+      margin-bottom: 1.5rem;
     }
 
     .bio-content p {
@@ -359,7 +333,6 @@
     <!-- Top Feature -->
     <header class="artist-header">
       <h1>Cy Salmonson</h1>
-      <p class="artist-subtitle">Saxophonist • Composer • Educator</p>
       <div class="hero-feature">
         <img src="hero.jpg" alt="Cy Salmonson" />
       </div>
@@ -373,14 +346,7 @@
         </div>
         <div class="bio-content">
           <h2>Biography</h2>
-          <div class="bio-meta">
-            <div class="tags">
-              <span class="tag">Jazz</span>
-              <span class="tag">Modern Creative</span>
-              <span class="tag">Contemporary Jazz</span>
-            </div>
-            <span class="location">Chicago, United States</span>
-          </div>
+          <span class="location">Chicago, United States</span>
           <p>
             Cy Salmonson (they/them) is a Chicago-based jazz saxophonist and composer whose work is deeply informed by both the jazz and classical traditions of the instrument. Hailing from Raleigh, North Carolina, Cy completed their undergraduate studies at the University of North Carolina at Chapel Hill under the tutelage of Dr. Rahsaan Barber and Dr. Heidi Radtke, and is currently pursuing a master’s degree in jazz studies at Northwestern University under the mentorship of Rob Dixon. Cy cut their teeth in the Raleigh and Durham jazz scenes, holding the second alto chair in the North Carolina Jazz Repertory Orchestra under the direction of Dr. Jim Ketch, while frequently performing at the Sharp 9 Jazz Gallery and other venues across the area. Cy’s work is based in the jazz tradition but draws from influences pushing the boundaries of music, including spectralism, free improvisation, and experimental music.
           </p>

@@ -32,16 +32,15 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Sticky Top Navigation Bar */
+    /* Transparent Fixed Top Menu Bar */
     .sticky-nav {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: transparent;
+      pointer-events: none;
     }
 
     .sticky-nav-inner {
@@ -55,15 +54,18 @@
     }
 
     .sticky-brand {
+      pointer-events: auto;
       color: var(--text);
       text-decoration: none;
       font-size: 0.85rem;
       font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9), 0 0 2px rgba(255, 255, 255, 0.85);
     }
 
     .sticky-links {
+      pointer-events: auto;
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
@@ -71,15 +73,16 @@
     }
 
     .sticky-links a {
-      color: var(--muted);
+      color: var(--text);
       text-decoration: none;
       font-size: 0.875rem;
       font-weight: 500;
-      transition: color 0.15s ease;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9), 0 0 2px rgba(255, 255, 255, 0.85);
+      transition: opacity 0.15s ease;
     }
 
     .sticky-links a:hover {
-      color: var(--text);
+      opacity: 0.65;
     }
 
     /* Full-Screen Hero Section */
@@ -374,7 +377,7 @@
 </head>
 <body>
 
-  <!-- Fixed Top Menu Bar -->
+  <!-- Transparent Fixed Top Menu Bar -->
   <nav class="sticky-nav" aria-label="Primary">
     <div class="sticky-nav-inner">
       <a href="#home" class="sticky-brand">Cy Salmonson</a>

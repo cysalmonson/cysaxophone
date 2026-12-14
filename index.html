@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cy Salmonson</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #ffffff;
@@ -25,16 +28,17 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-optical-sizing: auto;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.68;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Transparent Fixed Top Header */
-    .sticky-nav {
-      position: fixed;
+    /* Top Header Overlaid at Top of Page Only */
+    .hero-header-nav {
+      position: absolute;
       top: 0;
       left: 0;
       right: 0;
@@ -43,30 +47,30 @@
       pointer-events: none;
     }
 
-    .sticky-nav-inner {
+    .hero-header-inner {
       max-width: 960px;
       margin: 0 auto;
-      padding: 1.5rem 1.5rem 1rem;
+      padding: 1.75rem 1.5rem 1rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.65rem;
     }
 
-    .sticky-brand {
+    .hero-brand {
       pointer-events: auto;
+      font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
       color: #ffffff;
       text-decoration: none;
-      font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+      font-size: clamp(1.3rem, 2.7vw, 1.75rem);
       font-weight: 700;
       letter-spacing: 0.28em;
       text-transform: uppercase;
       text-align: center;
       text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
-      transition: color 0.25s ease, text-shadow 0.25s ease;
     }
 
-    .sticky-links {
+    .hero-links {
       pointer-events: auto;
       display: flex;
       justify-content: center;
@@ -74,29 +78,19 @@
       gap: 2.25rem;
     }
 
-    .sticky-links a {
+    .hero-links a {
+      font-family: "DM Sans", -apple-system, sans-serif;
       color: rgba(255, 255, 255, 0.95);
       text-decoration: none;
       font-size: 0.95rem;
       font-weight: 500;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
-      transition: color 0.25s ease, text-shadow 0.25s ease, opacity 0.15s ease;
+      transition: opacity 0.15s ease;
     }
 
-    .sticky-links a:hover {
+    .hero-links a:hover {
       opacity: 0.7;
-    }
-
-    /* Scrolled State (Past Hero Image) */
-    .sticky-nav.scrolled .sticky-brand {
-      color: var(--text);
-      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.92);
-    }
-
-    .sticky-nav.scrolled .sticky-links a {
-      color: var(--text);
-      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.92);
     }
 
     /* Full-Image Hero Section (Uncropped) */
@@ -171,7 +165,6 @@
 
     section {
       padding: 5rem 0;
-      scroll-margin-top: 6rem;
       border-bottom: 1px solid var(--border);
     }
 
@@ -198,8 +191,9 @@
     }
 
     .bio-content h2 {
+      font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
       font-size: 1.5rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: -0.02em;
       margin-bottom: 0.4rem;
     }
@@ -207,25 +201,38 @@
     .location {
       display: block;
       font-size: 0.875rem;
+      font-weight: 500;
       color: var(--muted);
       margin-bottom: 1.5rem;
     }
 
     .bio-content p {
-      color: #27272a;
-      font-size: 1rem;
-      line-height: 1.75;
-      max-width: 65ch;
+      font-family: "DM Sans", -apple-system, sans-serif;
+      color: #18181b;
+      font-size: 0.98rem;
+      line-height: 1.72;
+      max-width: 66ch;
     }
 
-    /* Media Section */
+    /* Media & Contact Headings */
     .section-heading {
+      font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
       font-size: 1.5rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: -0.02em;
       margin-bottom: 1.5rem;
     }
 
+    .contact-heading {
+      font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Media Section */
     .media-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -293,7 +300,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       color: var(--text);
-      font-family: inherit;
+      font-family: "DM Sans", -apple-system, sans-serif;
       font-size: 0.95rem;
       transition: border-color 0.15s ease;
     }
@@ -314,6 +321,7 @@
       padding: 0.8rem 1.65rem;
       background-color: var(--text);
       color: var(--bg);
+      font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
       font-weight: 600;
       font-size: 0.925rem;
       border: none;
@@ -354,11 +362,11 @@
     }
 
     @media (max-width: 768px) {
-      .sticky-nav-inner {
-        padding: 1.1rem 1rem 0.75rem;
-        gap: 0.4rem;
+      .hero-header-inner {
+        padding: 1.25rem 1rem 0.75rem;
+        gap: 0.45rem;
       }
-      .sticky-links {
+      .hero-links {
         gap: 1.5rem;
       }
       .bio-grid {
@@ -376,20 +384,19 @@
 </head>
 <body>
 
-  <!-- Transparent Fixed Top Header -->
-  <nav class="sticky-nav" id="top-nav" aria-label="Primary">
-    <div class="sticky-nav-inner">
-      <a href="#home" class="sticky-brand">Cy Salmonson</a>
-      <div class="sticky-links">
-        <a href="#about">About</a>
-        <a href="#media">Media</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Full-Image Hero -->
+  <!-- Full-Image Hero with Top-Only Overlaid Header -->
   <header class="hero-fullscreen" id="home">
+    <nav class="hero-header-nav" aria-label="Primary">
+      <div class="hero-header-inner">
+        <a href="#home" class="hero-brand">Cy Salmonson</a>
+        <div class="hero-links">
+          <a href="#about">About</a>
+          <a href="#media">Media</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+
     <img src="hero.jpg" alt="Cy Salmonson" />
 
     <div class="hero-socials">
@@ -449,7 +456,7 @@
 
     <!-- Contact Section -->
     <section id="contact">
-      <h2 class="section-heading">Contact</h2>
+      <h2 class="contact-heading">Contact</h2>
       <div class="contact-card">
         <form class="contact-form" action="https://formspree.io/f/xwlbbbqk" method="POST">
           <div class="form-row">
@@ -492,25 +499,6 @@
   <footer>
     &copy; 2026 Cy Salmonson. All rights reserved.
   </footer>
-
-  <script>
-    const nav = document.getElementById('top-nav');
-    const hero = document.getElementById('home');
-
-    function updateNavColor() {
-      const heroBottom = hero.getBoundingClientRect().bottom;
-      const navHeight = nav.offsetHeight;
-      if (heroBottom <= navHeight) {
-        nav.classList.add('scrolled');
-      } else {
-        nav.classList.remove('scrolled');
-      }
-    }
-
-    window.addEventListener('scroll', updateNavColor, { passive: true });
-    window.addEventListener('resize', updateNavColor);
-    updateNavColor();
-  </script>
 
 </body>
 </html>

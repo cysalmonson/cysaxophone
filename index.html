@@ -32,6 +32,56 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Sticky Top Navigation Bar */
+    .sticky-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sticky-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.95rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .sticky-brand {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .sticky-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.75rem;
+    }
+
+    .sticky-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .sticky-links a:hover {
+      color: var(--text);
+    }
+
     /* Full-Screen Hero Section */
     .hero-fullscreen {
       position: relative;
@@ -46,7 +96,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 15%;
+      object-position: center 22%;
       display: block;
     }
 
@@ -57,57 +107,29 @@
       inset: 0;
       background: linear-gradient(
         to bottom,
-        rgba(0, 0, 0, 0.34) 0%,
-        rgba(0, 0, 0, 0) 28%,
+        rgba(0, 0, 0, 0.36) 0%,
+        rgba(0, 0, 0, 0) 30%,
         rgba(0, 0, 0, 0) 72%,
         rgba(0, 0, 0, 0.38) 100%
       );
       pointer-events: none;
     }
 
-    /* Overlaid Top Navigation */
-    .hero-nav {
+    /* Overlaid Hero Name & Social Icons */
+    .hero-title-overlay {
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 5.25rem;
+      left: 2.5rem;
       z-index: 10;
-      padding: 2rem 2.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .hero-brand {
       color: #ffffff;
-      text-decoration: none;
       font-size: clamp(1.1rem, 2.2vw, 1.45rem);
       font-weight: 700;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25);
-    }
-
-    .hero-links {
-      display: flex;
-      gap: 1.75rem;
-    }
-
-    .hero-links a {
-      color: rgba(255, 255, 255, 0.92);
       text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      transition: opacity 0.15s ease;
-      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.25);
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.3);
     }
 
-    .hero-links a:hover {
-      opacity: 0.72;
-    }
-
-    /* Overlaid Bottom Social Icons */
     .hero-socials {
       position: absolute;
       bottom: 2.25rem;
@@ -150,6 +172,7 @@
 
     section {
       padding: 5rem 0;
+      scroll-margin-top: 5.5rem;
       border-bottom: 1px solid var(--border);
     }
 
@@ -229,13 +252,6 @@
       width: 100%;
       height: 100%;
       border: 0;
-    }
-
-    .video-caption {
-      padding: 1rem 1.25rem;
-      font-size: 0.925rem;
-      font-weight: 500;
-      color: var(--muted);
     }
 
     /* Contact Section */
@@ -339,14 +355,9 @@
     }
 
     @media (max-width: 768px) {
-      .hero-nav {
-        padding: 1.5rem 1.25rem;
-        flex-direction: column;
-        gap: 0.65rem;
-        text-align: center;
-      }
-      .hero-links {
-        gap: 1.25rem;
+      .hero-title-overlay {
+        top: 5.5rem;
+        left: 1.25rem;
       }
       .bio-grid {
         grid-template-columns: 1fr;
@@ -363,18 +374,23 @@
 </head>
 <body>
 
-  <!-- Full-Screen Hero -->
-  <header class="hero-fullscreen" id="home">
-    <img src="hero.jpg" alt="Cy Salmonson" />
-
-    <nav class="hero-nav">
-      <a href="#home" class="hero-brand">Cy Salmonson</a>
-      <div class="hero-links">
+  <!-- Fixed Top Menu Bar -->
+  <nav class="sticky-nav" aria-label="Primary">
+    <div class="sticky-nav-inner">
+      <a href="#home" class="sticky-brand">Cy Salmonson</a>
+      <div class="sticky-links">
         <a href="#about">About</a>
         <a href="#media">Media</a>
         <a href="#contact">Contact</a>
       </div>
-    </nav>
+    </div>
+  </nav>
+
+  <!-- Full-Screen Hero -->
+  <header class="hero-fullscreen" id="home">
+    <img src="hero.jpg" alt="Cy Salmonson" />
+
+    <a href="#home" class="hero-title-overlay">Cy Salmonson</a>
 
     <div class="hero-socials">
       <!-- Instagram -->
@@ -422,12 +438,11 @@
           <div class="video-wrapper">
             <iframe
               src="https://www.youtube.com/embed/YS8j4G13JcY"
-              title="We’ll Be Together Again"
+              title="YouTube video player"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen>
             </iframe>
           </div>
-          <div class="video-caption">We’ll Be Together Again</div>
         </div>
       </div>
     </section>
